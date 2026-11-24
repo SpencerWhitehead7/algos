@@ -19,33 +19,31 @@
 // -10 <= nums[i] <= 10
 // All the integers of nums are unique.
 
-/**
- * @param {number[]} nums
- * @return {number[][]}
- */
-const permute = (nums) => {
-  const res = []
-  const temp = []
+const permute = (nums: number[]): number[][] => {
+  const SEEN_FLAG = Infinity
 
-  const recurse = () => {
-    if (temp.length === nums.length) {
-      res.push([...temp])
+  const permutations: number[][] = []
+  const base: number[] = []
+
+  const build = () => {
+    if (base.length === nums.length) {
+      permutations.push([...base])
       return
     }
 
     for (let i = 0; i < nums.length; i++) {
       const num = nums[i]
-      if (num !== null) {
-        temp.push(num)
-        nums[i] = null
-        recurse()
-        temp.pop()
+      if (num !== SEEN_FLAG) {
+        base.push(num)
+        nums[i] = SEEN_FLAG
+        build()
+        base.pop()
         nums[i] = num
       }
     }
   }
 
-  recurse()
+  build()
 
-  return res
+  return permutations
 }
