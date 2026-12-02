@@ -45,32 +45,33 @@
 use std::collections::HashSet;
 
 impl Solution {
-  pub fn is_valid_sudoku(board: Vec<Vec<char>>) -> bool {  
-    for i in 0..9 {
-      let mut row = vec!['.'; 9];
-      let mut col = vec!['.'; 9];
-      let mut boxx = vec!['.'; 9];
-      
-      for j in 0..9 {
-        row[j] = board[i][j];
-        col[j] = board[j][i];
-        boxx[j] = board[i / 3 * 3 + j / 3][i % 3 * 3 + j % 3];
-      }
-      if !Self::is_valid_unit(row) || !Self::is_valid_unit(col) || !Self::is_valid_unit(boxx) {
-        return false;
-      }
+    pub fn is_valid_sudoku(board: Vec<Vec<char>>) -> bool {
+        for i in 0..9 {
+            let mut row = vec!['.'; 9];
+            let mut col = vec!['.'; 9];
+            let mut boxx = vec!['.'; 9];
+
+            for j in 0..9 {
+                row[j] = board[i][j];
+                col[j] = board[j][i];
+                boxx[j] = board[i / 3 * 3 + j / 3][i % 3 * 3 + j % 3];
+            }
+            if !Self::is_valid_unit(row) || !Self::is_valid_unit(col) || !Self::is_valid_unit(boxx)
+            {
+                return false;
+            }
+        }
+
+        true
     }
 
-    true
-  }
-
-  fn is_valid_unit(items: Vec<char>) -> bool {
-    let mut values = HashSet::new();
-    for item in items {
-      if item != '.' && !values.insert(item) {
-        return false;
-      }
+    fn is_valid_unit(items: Vec<char>) -> bool {
+        let mut values = HashSet::new();
+        for item in items {
+            if item != '.' && !values.insert(item) {
+                return false;
+            }
+        }
+        true
     }
-    true
-  }
 }
